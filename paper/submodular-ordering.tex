@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ordering problems with submodular costs need no transitivity constraints},pdfauthor={Philipp Hungerländer},pdfkeywords={ordering problem, single-row facility layout, minimum linear arrangement, submodular function, tournament, 3-cycle constraint, max-cut}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Nout}[1]{N^+_{#1}}\newcommand{\Nin}[1]{N^-_{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\DeclareMathOperator{\E}{E}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{Ordering problems with submodular costs\\ need no transitivity constraints}
+\author{Philipp Hungerländer\\[6pt]
+\normalsize Department of Mathematics, University of Klagenfurt, Austria\\
+\normalsize \texttt{philipp.hungerlaender@aau.at}\\[4pt]
+\normalsize Anexia Holding GmbH, Klagenfurt, Austria\\
+\normalsize \texttt{phungerlaender@anexia.com}}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Many ordering problems have a natural model with one binary variable for every pair of elements. In this model, 3-cycle constraints make sure that the variables describe a linear order; without them, the feasible solutions are all tournaments. We show that these constraints can be omitted if the cost of an order is $\sum_vw_vf(A_v)$, where $A_v$ is the set of all elements after~$v$, the weights $w_v$ are nonnegative and $f$ is a submodular function: every tournament can be turned into a linear order that does not cost more. For additive functions this is known from scheduling. For the minimum linear arrangement problem it was conjectured by Pelsmajer, Schaefer and \v{S}tefankovi\v{c}, and it was proved in December 2026 by Denkta\c{s} and by Janfaza and Qaempanah. Our proof uses the same idea as theirs, now with weights: one sorts the tournament with Quicksort and chooses every pivot with probability proportional to its weight. The result applies to the single-row facility layout problem, where the weights are the lengths of the departments. So for symmetric costs the single-row facility layout problem with $n$ departments is an unconstrained max-cut problem on a graph with $\binom n2$ vertices. We also give a lower bound for the additional cost of the directed 3-cycles in a tournament, and we show that the sign vectors obtained by hyperplane rounding can be turned into layouts without increasing the cost.
+\end{abstract}
+
+\section{Introduction}
+An ordering problem asks for a linear order of a finite set~$N$ with minimum cost. Let $n=|N|$. A common model has a binary variable $x_{uv}$ for all distinct $u,v\in N$, where $x_{uv}=1$ means that $u$ comes before~$v$, and the constraints
+\begin{align}
+x_{uv}+x_{vu}&=1&&\text{for all distinct }u,v\in N,\label{pair}\\
+x_{uv}+x_{vz}+x_{zu}&\le2&&\text{for all distinct }u,v,z\in N.\label{cycle}
+\end{align}
+The binary solutions of~\eqref{pair} and~\eqref{cycle} are exactly the linear orders of~$N$, see Gr\"otschel, J\"unger and Reinelt~\cite{GJR}. The constraints~\eqref{cycle} are called 3-cycle or transitivity constraints. Without them, the binary solutions are the tournaments on~$N$: we write $u\to v$ if $x_{uv}=1$, and by~\eqref{pair} exactly one of $u\to v$ and $v\to u$ holds for any two distinct elements.
+
+For a tournament $T$ on $N$ and $v\in N$ let
+\[
+\Nout T(v)=\{u\in N:v\to u\},\qquad\Nin T(v)=\{u\in N:u\to v\},\qquad\Nout T[v]=\Nout T(v)\cup\{v\}.
+\]
+A linear order is the same as a transitive tournament, and then $\Nout T(v)$ is the set of all elements after~$v$. A function $f\colon2^N\to\R$ is submodular if $f(A\cup B)+f(A\cap B)\le f(A)+f(B)$ for all $A,B\subseteq N$. It does not have to be monotone or nonnegative. Our main result says that for costs that come from submodular functions, tournaments are never better than linear orders.
+
+\begin{theorem}\label{main}
+Let $T$ be a tournament on $N$, and let $w_v\ge0$ for all $v\in N$. There is a probability distribution on the linear orders of~$N$, which depends only on $T$ and~$w$, such that a random order $\pi$ with this distribution satisfies
+\[
+\E\sum_{v\in N}w_vf(\Nout\pi(v))\le\sum_{v\in N}w_vf(\Nout T(v))\quad\text{and}\quad\E\sum_{v\in N}w_vf(\Nout\pi[v])\le\sum_{v\in N}w_vf(\Nout T[v])
+\]
+for every submodular function $f\colon2^N\to\R$.
+\end{theorem}
+
+The random order is the result of Quicksort, applied to the tournament, if every pivot is chosen with probability proportional to its weight (Section~\ref{sec:proof}). The distribution does not depend on~$f$, so we can add the inequalities for several functions.
+
+\begin{corollary}\label{cor}
+Let $w_v\ge0$ for all $v\in N$, let $f,g\colon2^N\to\R$ be submodular, and for a tournament $T$ on $N$ let
+\begin{equation}\label{cost}
+\Phi(T)=\sum_{v\in N}w_v\bigl(f(\Nout T(v))+g(\Nout T[v])\bigr).
+\end{equation}
+Then the minimum of $\Phi$ over all tournaments on $N$ is attained by a linear order. For every tournament~$T$, a linear order $\pi$ with $\Phi(\pi)\le\Phi(T)$ can be found with $O(n^3)$ evaluations of $f$ and~$g$.
+\end{corollary}
+
+So if the cost of an order has the form~\eqref{cost}, then the 3-cycle constraints~\eqref{cycle} can be omitted, and only the equations~\eqref{pair} remain. The most important example is the \emph{single-row facility layout problem}~\cite{Sim}. Here $N$ is a set of departments with lengths $\ell_v\ge0$ that are placed next to each other on a line, and we want to minimize the sum of all distances between the centers of two departments, multiplied by given numbers $c_{uv}\ge0$, where $u$ is the department on the left. We show in Section~\ref{sec:layout} that this is a problem of the form~\eqref{cost} with $w_v=\ell_v$. Its objective function is quadratic in the ordering variables. So we obtain an unconstrained quadratic problem in $\binom n2$ binary variables, and if $c_{uv}=c_{vu}$, this is a max-cut problem, see~\eqref{maxcut}. If all departments have length~$1$ and the costs are symmetric, we get the minimum linear arrangement problem; for this problem the result is known, see below. Section~\ref{sec:other} contains more examples.
+
+\paragraph{Related work.} Two special cases of our results are known. They come from different areas.
+
+The first one is the minimum linear arrangement problem. In a paper on crossing numbers, Pelsmajer, Schaefer and \v{S}tefankovi\v{c}~\cite{PSS} conjectured that its minimum does not change if all tournaments are allowed, and they proved this for complete graphs. In December 2026, Denkta\c{s}~\cite{Den} and Janfaza and Qaempanah~\cite{JQ} proved the conjecture. Both proofs use the average over all pivots of Quicksort. If $w_v=1$ for all~$v$, and if $f(A)=1$ for all sets $A$ that contain exactly one of two given elements and $f(A)=0$ for all other sets, then our Lemma~\ref{step} is Lemma~2 in~\cite{Den}. Janfaza and Qaempanah also write the problem as an unconstrained problem with one binary variable for every pair, which is equivalent to the max-cut problem~\eqref{maxcut} for lengths~$1$. We learned about \cite{Den} and~\cite{JQ} only after our proofs were finished.
+
+The second special case is that of additive functions~$f$. Then the objective function is linear in the ordering variables, and the problem is to minimize the sum of weighted completion times on a single machine (Section~\ref{sec:other}). Here it is well known that the 3-cycle constraints are not needed, see Queyranne and Schulz~\cite[Section~4.1]{QS} and the references there. If there are precedence constraints, so if the order of some pairs is prescribed, then Chudak and Hochbaum~\cite{CH} only keep the 3-cycle constraints for those triples that contain such a pair. Correa and Schulz~\cite{CoS} conjectured that this does not change the minimum, and Amb\"uhl and Mastrolilli~\cite{AM} proved it.
+
+Theorem~\ref{main} and Proposition~\ref{side} contain both cases. We are not aware of an earlier result for general submodular functions. We also did not find the result for the single-row facility layout problem in the literature, but for symmetric costs it can be derived from the case of equal lengths (see the remark after the proof of Theorem~\ref{layout}).
+
+In the semidefinite approaches to the single-row facility layout problem with ordering variables~\cite{AKV,AV,HR2,Sch,BGS}, the 3-cycle constraints are part of the model, as quadratic equations (see~\eqref{eqcycle} below and the survey~\cite{AL}). Anjos and Yen~\cite{AY} replace these equations by fewer equations with the same solutions in $\{-1,1\}$. The 3-cycle constraints are needed to describe the linear orders; our result says that they are not needed to find an optimal one. For general quadratic objective functions they cannot be omitted. Buchheim, Wiegele and Zheng~\cite{BWZ} showed that the polytope of the quadratic linear ordering problem is a face of the polytope of the unconstrained problem. So for every objective function one can replace the 3-cycle constraints by a sufficiently large penalty term, see~\cite{LAGK} for the linear ordering problem. In our case no penalty term is needed. In fact, every directed 3-cycle already has a nonnegative price in the objective function (Theorem~\ref{price}).
+
+Up to the direction of the order and an additive constant, the problem of finding a linear order $\pi$ that minimizes $\sum_vf(\Nout\pi(v))$ is the minimum linear ordering problem~\cite{ITT}. For submodular functions it contains the minimum linear arrangement problem and is therefore NP-hard~\cite{GJS}; approximation algorithms are studied in~\cite{ITT,FGSTW,AS}. For nondecreasing functions, the problem with weights~$w_v$ is a special case of a search problem that Fokkink, Lidbetter and V\'egh~\cite{FLV} studied. By Corollary~\ref{cor}, the minimum does not change if all tournaments are allowed. Ailon, Charikar and Newman~\cite{ACN} used Quicksort with random pivots for the feedback arc set problem in tournaments. There it gives a linear order whose expected cost is at most three times the minimum.
+
+Theorem~\ref{main} also contains one direction of Landau's theorem~\cite{Lan} on the scores of tournaments (Section~\ref{sec:other}).
+
+\section{Sorting a tournament}\label{sec:proof}
+Let $T$ be a tournament on~$N$. For $p\in N$ let $T_p$ be the tournament on $N$ in which every element of $\Nin T(p)$ beats $p$ and all elements of $\Nout T(p)$, and $p$ beats all elements of $\Nout T(p)$. The arcs between two elements of $\Nin T(p)$ and between two elements of $\Nout T(p)$ are the same as in~$T$. So $T_p$ is the tournament after one step of Quicksort with the pivot~$p$.
+
+\begin{lemma}\label{step}
+Let $w_v\ge0$ for all $v\in N$, let $W=\sum_vw_v$, let $f\colon2^N\to\R$ be submodular and $\Phi(T)=\sum_vw_vf(\Nout T(v))$. Then
+\[
+\sum_{p\in N}w_p\Phi(T_p)=W\,\Phi(T)-\sum_{u\to v}w_uw_v\,\delta(u,v),
+\]
+where the last sum is over all arcs $u\to v$ of $T$ and
+\[
+\delta(u,v)=f(\Nout T(u))+f(\Nout T(v))-f(\Nout T(u)\cup\Nout T(v))-f(\Nout T(u)\cap\Nout T(v))\ge0.
+\]
+The same holds with $\Nout T[\cdot]$ instead of $\Nout T(\cdot)$ in the definitions of $\Phi$ and~$\delta$.
+\end{lemma}
+\begin{proof}
+We write $N^+$ and $N^-$ for $\Nout T$ and $\Nin T$. Clearly $\Nout{T_p}(p)=N^+(p)$, and for $q\ne p$ we have
+\begin{equation}\label{nbhd}
+\Nout{T_p}(q)=\begin{cases}N^+(q)\cup N^+(p)&\text{if }q\to p,\\N^+(q)\cap N^+(p)&\text{if }p\to q.\end{cases}
+\end{equation}
+Indeed, if $q\to p$, then in $T_p$ the element $q$ beats those elements of $N^-(p)$ that it beats in~$T$, the element $p$ and all elements of $N^+(p)$, and since $p\in N^+(q)$, this is the set $N^+(q)\cup N^+(p)$. If $p\to q$, then in $T_p$ it beats exactly those elements of $N^+(p)$ that it beats in~$T$. Equation~\eqref{nbhd} also holds for the closed neighborhoods $N^+[\cdot]$: in the first case we add $q$ to both sides and use $p\in N^+(q)$, and in the second case we use $q\in N^+(p)$ and $p\notin N^+[q]$. From here on, the proof is the same for both.
+
+By~\eqref{nbhd},
+\[
+\Phi(T_p)=w_pf(N^+(p))+\sum_{q:\,q\to p}w_qf(N^+(q)\cup N^+(p))+\sum_{q:\,p\to q}w_qf(N^+(q)\cap N^+(p)).
+\]
+We multiply this by $w_p$ and add the equations for all~$p$. Then every arc $u\to v$ of $T$ occurs exactly twice, in the first sum for $q=u$ and $p=v$, and in the second sum for $p=u$ and $q=v$, both times with the factor $w_uw_v$. Hence
+\begin{align*}
+\sum_pw_p\Phi(T_p)&=\sum_pw_p^2f(N^+(p))+\sum_{u\to v}w_uw_v\bigl(f(N^+(u)\cup N^+(v))+f(N^+(u)\cap N^+(v))\bigr)\\
+&=\sum_pw_p^2f(N^+(p))+\sum_{u\to v}w_uw_v\bigl(f(N^+(u))+f(N^+(v))-\delta(u,v)\bigr).
+\end{align*}
+For every $v$, the number $f(N^+(v))$ occurs here with the factor $w_v^2+w_v\sum_{u\ne v}w_u=w_vW$. This proves the equation. Since $f$ is submodular, $\delta(u,v)\ge0$.
+\end{proof}
+
+\emph{Weighted Quicksort} turns a tournament $T$ on $N$ with weights $w_v\ge0$ into a random linear order. If $|N|\ge2$, choose a pivot $p\in N$ with probability $w_p/W$, where $W=\sum_vw_v$. (If $W=0$, choose any fixed element.) Put the elements of $\Nin T(p)$ before $p$ and the elements of $\Nout T(p)$ after~$p$. Then order each of these two sets by the same method, with the tournament that $T$ induces on it.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We show by induction on $n$ that the result $\pi$ of weighted Quicksort satisfies both inequalities. For $n\le1$ and for $W=0$ this is clear. Suppose that $p$ is the first pivot. Then $\pi$ consists of a linear order $\pi_1$ of $\Nin T(p)$, the element~$p$, and a linear order $\pi_2$ of $\Nout T(p)$. For $v\in\Nin T(p)$ we have $\Nout\pi(v)=\Nout{\pi_1}(v)\cup\Nout T[p]$, for $v\in\Nout T(p)$ we have $\Nout\pi(v)=\Nout{\pi_2}(v)$, and the same holds for the closed neighborhoods. The function $A\mapsto f(A\cup\Nout T[p])$ on the subsets of $\Nin T(p)$ is submodular, and so is the restriction of $f$ to the subsets of $\Nout T(p)$. So by induction, the expected cost of $\pi$ under the condition that $p$ is the first pivot is at most the cost $\Phi(T_p)$ of~$T_p$. By Lemma~\ref{step}, the expected cost of $\pi$ is at most $\frac1W\sum_pw_p\Phi(T_p)\le\Phi(T)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+By Theorem~\ref{main}, the random order $\pi$ satisfies $\E\Phi(\pi)\le\Phi(T)$ for every tournament~$T$, so there is a linear order with cost at most~$\Phi(T)$. To find one without randomness, we use Lemma~\ref{step} for $f$ and the sets $\Nout T(v)$ and for $g$ and the sets $\Nout T[v]$. If $W>0$, the weighted average of the numbers $\Phi(T_p)$ is at most~$\Phi(T)$, so $\Phi(T_p)\le\Phi(T)$ for the element $p$ with $w_p>0$ for which $\Phi(T_p)$ is smallest. We take $p$ as pivot and continue in the same way inside $\Nin T(p)$ and $\Nout T(p)$. As in the proof of Theorem~\ref{main}, the other terms of $\Phi$ do not change. If $W=0$, all orders have cost~$0$. There are at most $n$ steps with $O(n^2)$ evaluations each.
+\end{proof}
+
+\paragraph{When all optimal tournaments are linear orders.} Suppose that $w_v>0$ for all $v$ and that $f(A)+f(B)>f(A\cup B)+f(A\cap B)$ whenever neither $A\subseteq B$ nor $B\subseteq A$. Then every tournament that minimizes~\eqref{cost} is a linear order. Indeed, for such a tournament the numbers $\delta(u,v)$ in Lemma~\ref{step} for~$f$ must be~$0$. So for every arc $u\to v$ one of the sets $\Nout T(u)$ and $\Nout T(v)$ contains the other. Since $v$ belongs only to the first one, $\Nout T(v)\subset\Nout T(u)$. Hence $T$ is transitive.
+
+\section{Single-row facility layout}\label{sec:layout}
+Let $N$ be a set of $n$ departments with lengths $\ell_v\ge0$. For distinct $u,v\in N$ let $c_{uv}\ge0$ be the cost per unit of distance between $u$ and $v$ if $u$ is placed to the left of~$v$. Usually $c_{uv}=c_{vu}$, but one direction can be more expensive, for example if one wants to avoid backtracking in a flow line~\cite{SWH}. The departments are placed without gaps in the order~$\pi$. If $u$ is to the left of~$v$, the distance between their centers is $\frac12(\ell_u+\ell_v)$ plus the lengths of all departments between them. We define the cost for every tournament $T$ on $N$ by the same formula,
+\begin{equation}\label{layoutcost}
+C(T)=\sum_{u\to v}c_{uv}\,\frac{\ell_u+\ell_v}2+\sum_{z\in N}\ell_z\sum_{u\to z\to v}c_{uv}.
+\end{equation}
+Here the last sum is over all pairs $(u,v)$ with $u\to z$ and $z\to v$. For a tournament, $u\to v$ is not required. If $T$ is a linear order, this is the cost of the layout.
+
+\begin{theorem}\label{layout}
+Let $c_{uv}\ge0$ and $\ell_v\ge0$. Then the minimum of $C(T)$ over all tournaments $T$ on $N$ is the optimal value of the single-row facility layout problem. For every tournament~$T$, weighted Quicksort with the weights $\ell_v$ gives a random linear order $\pi$ with $\E C(\pi)\le C(T)$.
+\end{theorem}
+\begin{proof}
+Let $f(A)=\sum_{u\notin A,\,v\in A}c_{uv}$. For $A,B\subseteq N$ we have
+\begin{equation}\label{cut}
+f(A)+f(B)-f(A\cup B)-f(A\cap B)=\sum_{u\in A\setminus B,\,v\in B\setminus A}(c_{uv}+c_{vu})\ge0,
+\end{equation}
+so $f$ is submodular. For $z\in N$,
+\[
+f(\Nout T(z))=\sum_{u\to z\to v}c_{uv}+\sum_{v:\,z\to v}c_{zv},\qquad f(\Nout T[z])=\sum_{u\to z\to v}c_{uv}+\sum_{u:\,u\to z}c_{uz}.
+\]
+If we multiply these equations by $\frac12\ell_z$ and add them for all~$z$, we get
+\[
+C(T)=\frac12\sum_{z\in N}\ell_z\bigl(f(\Nout T(z))+f(\Nout T[z])\bigr).
+\]
+So the theorem follows from Theorem~\ref{main}.
+\end{proof}
+For symmetric costs, the first statement of Theorem~\ref{layout} can also be derived from the case of equal lengths in~\cite{Den,JQ}. If all lengths are positive integers, we replace every department $v$ by $\ell_v$ parts of length~$1$. The cost between a part of $u$ and a part of $v$ is $c_{uv}/(\ell_u\ell_v)$, and the cost between two parts of the same department is a very large number. If we order the parts of every department linearly, then every tournament $T$ on the departments gives a tournament on the parts, whose cost is $C(T)$ plus a constant. In an optimal order of the parts, the parts of every department are next to each other, so the optimal value increases by the same constant. The general case follows by scaling and by continuity.
+
+\paragraph{A max-cut problem.} In the ordering variables, \eqref{layoutcost} is the quadratic function
+\[
+\sum_{u\ne v}c_{uv}\,\frac{\ell_u+\ell_v}2\,x_{uv}+\sum_{u\ne v}\sum_{z\ne u,v}c_{uv}\ell_z\,x_{uz}x_{zv}.
+\]
+By Theorem~\ref{layout}, the equations~\eqref{pair} are the only constraints that we need. If we choose one variable for every pair and substitute $x_{vu}=1-x_{uv}$, we get an unconstrained quadratic problem in $\binom n2$ binary variables. In the usual case $c_{uv}=c_{vu}$, the linear terms disappear if we use the variables $y_{uv}=2x_{uv}-1$, so $y_{uv}\in\{-1,1\}$ and $y_{vu}=-y_{uv}$. Since $x_{uz}x_{zv}+x_{vz}x_{zu}=\frac12(1+y_{uz}y_{zv})$, the cost is
+\begin{equation}\label{maxcut}
+\frac L2\sum_{\{u,v\}}c_{uv}+\frac12\sum_{\{u,v\}}\sum_{z\ne u,v}c_{uv}\ell_z\,y_{uz}y_{zv},\qquad L=\sum_{v\in N}\ell_v,
+\end{equation}
+where the sums are over all pairs $\{u,v\}\subseteq N$. This is the objective function in~\cite{AKV,HR2}. There the vectors that belong to linear orders are described by the 3-cycle equations
+\begin{equation}\label{eqcycle}
+y_{uv}y_{vz}+y_{vz}y_{zu}+y_{zu}y_{uv}=-1\qquad\text{for all distinct }u,v,z\in N.
+\end{equation}
+So there the layout problem is a max-cut problem with additional constraints. Theorem~\ref{layout} says that we can omit them: the smallest value of~\eqref{maxcut} for all $\binom n2$-dimensional vectors with entries $\pm1$ is the optimal value of the single-row facility layout problem. So this problem is a max-cut problem on the line graph of the complete graph~$K_n$, without any constraints. The vertices of the graph are the $\binom n2$ pairs of departments, and two pairs $\{u,z\}$ and $\{z,v\}$ with a common element~$z$ are joined by an edge with weight $\pm c_{uv}\ell_z$. It can be given directly to algorithms for max-cut or for unconstrained quadratic binary optimization, without penalty terms. (The weights have both signs, so the approximation guarantee in~\cite{GW} for nonnegative weights does not apply.) As a small test, we used a simple tabu search that changes one variable in each step and stops when it reaches the optimal value, which we know from dynamic programming over all subsets of departments~\cite{PQ}. For ten random instances with $25$ departments, so with $300$ variables, it always reached this value, in at most $9.4$ seconds on our computer.
+
+\paragraph{Directed 3-cycles have a price.} The next theorem gives a lower bound for the additional cost of a tournament that is not transitive.
+\begin{theorem}\label{price}
+Let $c_{uv}\ge0$ and $\ell_v\ge0$ with $L=\sum_v\ell_v>0$, let $\bar c_{uv}=\frac12(c_{uv}+c_{vu})$, and let $C^*$ be the optimal value of the single-row facility layout problem. Then for every tournament $T$ on~$N$,
+\[
+C(T)\ \ge\ C^*+\frac1L\sum\bigl(\bar c_{uv}\,\ell_z(\ell_u+\ell_v)+\bar c_{vz}\,\ell_u(\ell_v+\ell_z)+\bar c_{zu}\,\ell_v(\ell_z+\ell_u)\bigr),
+\]
+where the sum is over all directed 3-cycles $u\to v\to z\to u$ of~$T$.
+\end{theorem}
+\begin{proof}
+All tournaments $T_p$ satisfy $C(T_p)\ge C^*$ by Theorem~\ref{layout}. By Lemma~\ref{step} with $w_v=\ell_v$,
+\[
+L\,(C(T)-C^*)\ \ge\ \sum_{p}\ell_p\bigl(C(T)-C(T_p)\bigr)=\frac12\sum_{u\to v}\ell_u\ell_v\bigl(\delta(u,v)+\delta'(u,v)\bigr),
+\]
+where $\delta(u,v)$ is the difference~\eqref{cut} for $A=\Nout T(u)$ and $B=\Nout T(v)$, and $\delta'(u,v)$ is the same for $A=\Nout T[u]$ and $B=\Nout T[v]$. In both cases $B\setminus A$ is the set $Z$ of all $z$ with $v\to z\to u$. In the first case $A\setminus B$ contains~$v$, and in the second case it contains~$u$. So
+\[
+\tfrac12\bigl(\delta(u,v)+\delta'(u,v)\bigr)\ \ge\ \sum_{z\in Z}(\bar c_{vz}+\bar c_{uz}).
+\]
+The elements of $Z$ correspond to the directed 3-cycles that contain the arc $u\to v$. If we collect the terms for the three arcs of a 3-cycle $u\to v\to z\to u$, we get
+\[
+\ell_u\ell_v(\bar c_{vz}+\bar c_{uz})+\ell_v\ell_z(\bar c_{zu}+\bar c_{vu})+\ell_z\ell_u(\bar c_{uv}+\bar c_{zv}).
+\]
+This is the summand in the theorem.
+\end{proof}
+For example, let $\ell_v=1$ for all $v$, and let $c_{uv}=1$ if $uv$ is an edge of a graph $G$ on $N$ and $c_{uv}=0$ otherwise. Then a tournament costs at least $\frac2n$ more than an optimal order for every pair of an edge $uv$ of $G$ and a directed 3-cycle through $u$ and~$v$. (This also follows from~\cite[Lemma~2]{Den}.) If all $\bar c_{uv}$ and all $\ell_v$ are positive, then the optimal solutions of the unconstrained problem are exactly the optimal orders.
+
+\paragraph{Rounding.} The hyperplane rounding of Goemans and Williamson~\cite{GW} turns a solution of a semidefinite relaxation into a sign vector. This vector does not have to satisfy~\eqref{eqcycle}. For this reason, the rounding is not used in~\cite{AKV,AV}, and in~\cite{HR2} some of the signs are changed afterwards until~\eqref{eqcycle} holds, as proposed in~\cite{HR1}. Our results give a way to do this without increasing the cost: one reads the vector as a tournament and applies the deterministic version of weighted Quicksort from the proof of Corollary~\ref{cor}. (With random pivots, a single run can increase the cost, but the expected cost does not increase.) The same holds for any other heuristic for the unconstrained problem. In our tests, this was rarely necessary: for the instances in Table~\ref{tab}, at most $5\,\%$ of the vectors rounded from the relaxation without~\eqref{eqcycle} violate~\eqref{eqcycle}.
+
+\paragraph{Side constraints.} In practice, some pairs of departments may have a prescribed order. Then it can be necessary to keep some of the 3-cycle constraints. The following property of Quicksort is known from its analysis in~\cite{ACN}, and van Zuylen and Williamson~\cite[Lemma~4.3]{ZW} use it for prescribed pairs. We include the short proof.
+\begin{proposition}\label{side}
+Let $u\to v$ be an arc of $T$ that is contained in no directed 3-cycle. Then $u$ is before $v$ in every order that weighted Quicksort can produce from~$T$.
+\end{proposition}
+\begin{proof}
+Quicksort only compares elements with the pivot. If $v$ is placed before~$u$, then this happens because of a pivot~$p$ with $v\to p$ and $p\to u$ or because one of $u$ and $v$ is the pivot. In the second case $u$ and $v$ are placed according to the arc $u\to v$. In the first case $u\to v\to p\to u$ is a directed 3-cycle.
+\end{proof}
+So if the constraints $x_{uv}=1$ are given for all pairs $(u,v)$ in a set~$P$, then it is enough to keep the 3-cycle constraints~\eqref{cycle} for those triples that contain both elements of a pair in~$P$. For additive functions and a partial order~$P$, this is the theorem of Amb\"uhl and Mastrolilli~\cite{AM}.
+
+\paragraph{Relaxations.} Theorem~\ref{layout} is a statement about binary solutions. The 3-cycle constraints do not become useless, since they can improve the bounds that one gets from relaxations. Table~\ref{tab} shows this for the semidefinite relaxation of the max-cut problem~\eqref{maxcut}, where the matrix $yy^{\mathsf T}$ is replaced by a positive semidefinite matrix with ones on the diagonal, and for the same relaxation with the equations~\eqref{eqcycle}.
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$n$ & 5 & 6 & 7 & 8 & 9 & 10 & 12 & 15\\
+number of variables $\binom n2$ & 10 & 15 & 21 & 28 & 36 & 45 & 66 & 105\\
+\midrule
+gap without~\eqref{eqcycle} & 2.2\,\% & 5.9\,\% & 8.2\,\% & 9.9\,\% & 11.6\,\% & 11.8\,\% & 13.7\,\% & 15.3\,\%\\
+gap with~\eqref{eqcycle} & 0.3\,\% & 0.7\,\% & 1.0\,\% & 0.8\,\% & 1.1\,\% & 0.8\,\% & 0.9\,\% & 0.7\,\%\\
+\bottomrule
+\end{tabular}
+\caption{Average relative gap between the semidefinite bound and the optimal value, for random instances with lengths in $\{1,\dots,9\}$ and symmetric costs $c_{uv}$ in $\{0,\dots,9\}$, ten for each $n\le10$ and five for $n=12$ and $n=15$.}\label{tab}
+\end{table}
+
+\section{Other ordering problems}\label{sec:other}
+Theorem~\ref{main} applies whenever the cost of an order is $\sum_vw_vf(\Nout\pi(v))$ or $\sum_vw_vf(\Nout\pi[v])$ with a submodular function~$f$. Here are some examples.
+\begin{itemize}[itemsep=2pt]
+\item \emph{Minimum linear arrangement.} The vertices of a graph are numbered from $1$ to~$n$, and we want to minimize the sum of the absolute differences of the numbers over all edges. This is $\sum_vf(\Nout\pi(v))$, where $f(A)$ is the number of edges between $A$ and its complement. In this case, Corollary~\ref{cor} was proved in~\cite{Den,JQ}. For hypergraphs one can take the number of hyperedges that contain elements of $A$ and of its complement.
+\item \emph{SumCut}~\cite{DPS}. Here $f(A)$ is the number of vertices outside of $A$ that have a neighbor in~$A$. This is the size of the union of $A$ and all neighborhoods of its elements, minus~$|A|$, and therefore submodular.
+\item \emph{Scheduling.} Jobs with processing times $w_v$ are processed one after the other on a single machine. While $v$ is processed, the set of all unfinished jobs is $\Nout\pi[v]$. Suppose that a set $A$ of unfinished jobs costs $f(A)$ per unit of time. If $f$ is additive, the total cost is the usual sum of weighted completion times, see~\cite{QS}. Theorem~\ref{main} applies if $f$ is submodular, for example if $f(A)=h(\sum_{v\in A}a_v)$ with numbers $a_v\ge0$ and a concave function~$h$ (economies of scale).
+\item \emph{Landau's theorem.} Let $w_v=1$ for all $v$, and let $f(A)=h(|A|)$ with a concave function~$h$. Then $f$ is submodular, and all linear orders have the same cost. So the scores $s_v=|\Nout T(v)|$ of every tournament satisfy $\sum_vh(s_v)\ge h(0)+h(1)+\dots+h(n-1)$ for all concave functions~$h$. For $h(x)=\min(x,k-1)$ we get that the sum of the $k$ smallest scores is at least $\binom k2$, and for $k=n$ there is equality. This is the condition in Landau's theorem~\cite{Lan}, which also says that it is sufficient for a sequence of integers.
+\end{itemize}
+
+\paragraph{Limits.} The assumptions cannot be omitted. In all three examples, $N$ has three elements and $T$ is a directed 3-cycle.
+\begin{itemize}[itemsep=2pt]
+\item \emph{Negative costs.} In the layout problem with $\ell_v=1$ and $c_{uv}=-1$ for all $u\ne v$, we have $C(T)=-6$, but every linear order costs~$-4$.
+\item \emph{A different function for every element.} In the linear ordering problem, the cost is $\sum_vf_v(\Nout\pi(v))$ with additive functions~$f_v$. If $u$ before $v$ costs $0$ for $u\to v$ and $1$ for $v\to u$, then $T$ costs~$0$, but every linear order costs at least~$1$.
+\item \emph{The maximum instead of the sum.} For $f(A)=|A|$, the largest value of $f(\Nout T(v))$ is~$1$, but for linear orders it is~$2$. So Theorem~\ref{main} does not help with problems like cutwidth. For cutwidth itself, the complete graph $K_4$ is an example: its cutwidth is~$4$, but if one vertex beats the other three and these form a directed 3-cycle, then every set $\Nout T(v)$ has only three edges to its complement.
+\end{itemize}
+
+\section{The formal proof}\label{sec:lean}
+All theorems, Corollary~\ref{cor} (except for the number of evaluations) and Proposition~\ref{side} are proved in Lean~4 with Mathlib. The statements in Lean do not mention Quicksort: for Theorem~\ref{layout} and Proposition~\ref{side} they say that there is a probability distribution on the linear orders such that the expected cost is at most the cost of~$T$ and every order with a positive probability respects all arcs that are contained in no directed 3-cycle. The proof constructs this distribution with the recursion of weighted Quicksort. The proofs use only the three standard axioms \file{propext}, \file{Classical.choice} and \file{Quot.sound}. In Lean, $N=\{0,\dots,n-1\}$, a linear order is given by a permutation, and the distribution in Theorem~\ref{main} is a list of nonnegative numbers with sum~$1$, one for every permutation. The names of the statements are:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Theorem~\ref{main} & \file{exists\_distribution}\\
+Corollary~\ref{cor} & \file{exists\_best\_order}, \file{exists\_order\_le}\\
+\eqref{layoutcost} is the cost of the layout & \file{directedLayoutCost\_eq}\\
+Theorem~\ref{layout} & \file{exists\_best\_directed\_layout}, \file{exists\_layout\_distribution}\\
+Theorem~\ref{layout} with the variables $y_{uv}$ & \file{layout\_sign}\\
+Theorem~\ref{price} & \file{exists\_best\_directed\_layout\_cycles}\\
+Proposition~\ref{side} & \file{exists\_distribution\_forced}\\
+optimal tournaments & \file{transitive\_of\_optimal},\\
+& \file{transitive\_of\_optimal\_directed\_layout}
+\end{tabular}
+\end{center}
+The remark after Theorem~\ref{layout}, the example after Theorem~\ref{price}, the remark after Proposition~\ref{side}, the examples in Section~\ref{sec:other} and the numerical results are not part of the formal proof.
+
+The file \file{Challenge.lean} contains all definitions and 22 statements, namely all theorems, the corollary, the proposition and some special cases. (Lemma~\ref{step} is only a part of the proof.) The program \file{comparator} by the developers of Lean compares the definitions and statements of the finished proof with this file and checks the axioms. The proof itself was checked by the kernel of Lean and by nanoda and con-ron, two independent implementations of this kernel. The Lean files, a workflow that repeats these checks, and the programs for the numerical checks are available at \url{https://github.com/philipphungerlaender-coder/submodular-ordering}. All versions are archived on Zenodo, doi:10.5281/zenodo.25809037.
+
+\section*{Tool and computational resource disclosure}
+This section follows the recommendation of the Leiden Declaration on Artificial Intelligence and Mathematics~\cite{LD}. The main tool was the large language model Claude Opus~5.6 (Anthropic), called the model below.
+
+\paragraph{Role of the author.} The author initiated and directed this work, which is a by-product of a project on crossing numbers. He chose the research direction, set the goals, and decided which questions were pursued and which results are in the paper. He also designed the checks: nothing is stated as a theorem or proposition unless it is proved in Lean, and models from three companies checked a draft. He has personally read all definitions, all formal statements and all written proofs, and has checked the written proofs step by step. He has compiled the Lean project on his own computer and checked that the theorems depend only on the three standard axioms. The author assumes responsibility for all content.
+
+\paragraph{Use of AI.} The model developed most of the mathematical arguments, wrote the programs and the Lean proof, searched the literature and drafted the text. The other arguments come mainly from earlier work, which is cited where it is used. Claude Fable~5.2 (Anthropic), GPT-6.3 Astra (OpenAI), Gemini~4 Neon (Google) and the model itself checked a draft in separate sessions. They found no error in the theorems or their proofs; their corrections, mainly to comparisons with earlier work, have been taken into account. The remark after the proof of Theorem~\ref{layout} goes back to two of these checks (Claude Fable~5.2 and GPT-6.3 Astra).
+
+\paragraph{Status of verification.} All theorems and propositions are proved formally in Lean~4; the parts of the paper that are not formalized are listed in Section~\ref{sec:lean}. Lean cannot check whether the definitions and statements in the file \file{Challenge.lean} describe the intended objects. The author has read them and confirmed that they do. The author has looked up all references that are available online. The proofs in the preprints by other authors that are cited for comparison were not checked. In addition, for random instances with $5\le n\le7$, a program compared the minimum over all tournaments with the minimum over all linear orders. It found no exception for $4560$ instances with random submodular functions and $4560$ instances of the layout problem with symmetric costs. For negative costs and for different functions~$f_v$ the same program finds many exceptions. The numbers in Table~\ref{tab} were computed with the solver Clarabel and are not verified.
+
+\paragraph{Software and resources.} Lean~4.34.1 with Mathlib, on a virtual machine with two processor cores and 8~GB of memory. Compiling the project takes less than a minute.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{AS} E.~Abboud and R.~Schwartz, Tight algorithm and hardness for submodular linear ordering, \emph{53rd International Colloquium on Automata, Languages, and Programming (ICALP 2026)}, LIPIcs 374, 4:1--4:20, arXiv:2606.20202.
+\bibitem{ACN} N.~Ailon, M.~Charikar and A.~Newman, Aggregating inconsistent information: ranking and clustering, \emph{J. ACM} 55(5) (2008), 23:1--23:27.
+\bibitem{LD} J.~Alper et al., Leiden Declaration on Artificial Intelligence and Mathematics, June 2, 2026, doi:10.5281/zenodo.20302944; also arXiv:2609.35334.
+\bibitem{AM} C.~Amb\"uhl and M.~Mastrolilli, Single machine precedence constrained scheduling is a vertex cover problem, \emph{Algorithmica} 53 (2009), 488--503.
+\bibitem{AKV} M.~F.~Anjos, A.~Kennings and A.~Vannelli, A semidefinite optimization approach for the single-row layout problem with unequal dimensions, \emph{Discrete Optim.} 2 (2005), 113--122.
+\bibitem{AL} M.~F.~Anjos and F.~Liers, Global approaches for facility layout and VLSI floorplanning, \emph{Handbook on Semidefinite, Conic and Polynomial Optimization} (M.~F.~Anjos, J.~B.~Lasserre, eds.), Springer, 2012, 849--877.
+\bibitem{AV} M.~F.~Anjos and A.~Vannelli, Computing globally optimal solutions for single-row layout problems using semidefinite programming and cutting planes, \emph{INFORMS J. Comput.} 20 (2008), 611--617.
+\bibitem{AY} M.~F.~Anjos and G.~Yen, Provably near-optimal solutions for very large single-row facility layout problems, \emph{Optim. Methods Softw.} 24 (2009), 805--817.
+\bibitem{BGS} C.~Brandstetter, E.~Gaar and M.~Sinnl, An semidefinite programming-based $\varepsilon$-constraint method for the bi-objective single-row facility layout problem, 2026, arXiv:2607.00611.
+\bibitem{BWZ} C.~Buchheim, A.~Wiegele and L.~Zheng, Exact algorithms for the quadratic linear ordering problem, \emph{INFORMS J. Comput.} 22 (2010), 168--177.
+\bibitem{CH} F.~A.~Chudak and D.~S.~Hochbaum, A half-integral linear programming relaxation for scheduling precedence-constrained jobs on a single machine, \emph{Oper. Res. Lett.} 25 (1999), 199--204.
+\bibitem{CoS} J.~R.~Correa and A.~S.~Schulz, Single-machine scheduling with precedence constraints, \emph{Math. Oper. Res.} 30 (2005), 1005--1021.
+\bibitem{Den} K.~B.~Denkta\c{s}, Pivot rounding for tournament arrangements, preprint, December 17, 2026, doi:10.5281/zenodo.25349310.
+\bibitem{DPS} J.~D\'iaz, J.~Petit and M.~Serna, A survey of graph layout problems, \emph{ACM Comput. Surv.} 34 (2002), 313--356.
+\bibitem{FGSTW} M.~Farhadi, S.~Gupta, S.~Sun, P.~Tetali and M.~C.~Wigal, Hardness and approximation of submodular minimum linear ordering problems, \emph{Math. Program.} 208 (2024), 277--318.
+\bibitem{FLV} R.~Fokkink, T.~Lidbetter and L.~A.~V\'egh, On submodular search and machine scheduling, \emph{Math. Oper. Res.} 44 (2019), 1431--1449.
+\bibitem{GJS} M.~R.~Garey, D.~S.~Johnson and L.~Stockmeyer, Some simplified NP-complete graph problems, \emph{Theoret. Comput. Sci.} 1 (1976), 237--267.
+\bibitem{GW} M.~X.~Goemans and D.~P.~Williamson, Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming, \emph{J. ACM} 42 (1995), 1115--1145.
+\bibitem{GJR} M.~Gr\"otschel, M.~J\"unger and G.~Reinelt, A cutting plane algorithm for the linear ordering problem, \emph{Oper. Res.} 32 (1984), 1195--1220.
+\bibitem{HR1} P.~Hungerl\"ander and F.~Rendl, Semidefinite relaxations of ordering problems, \emph{Math. Program.} 140 (2013), 77--97.
+\bibitem{HR2} P.~Hungerl\"ander and F.~Rendl, A computational study and survey of methods for the single-row facility layout problem, \emph{Comput. Optim. Appl.} 55 (2013), 1--20.
+\bibitem{ITT} S.~Iwata, P.~Tetali and P.~Tripathi, Approximating minimum linear ordering problems, \emph{Approximation, Randomization, and Combinatorial Optimization (APPROX/RANDOM 2012)}, LNCS 7408, 206--217.
+\bibitem{JQ} A.~Janfaza and M.~Qaempanah, Approximating static and offline dynamic minimum linear arrangement, 2026, arXiv:2612.36378.
+\bibitem{Lan} H.~G.~Landau, On dominance relations and the structure of animal societies: III. The condition for a score structure, \emph{Bull. Math. Biophys.} 15 (1953), 143--148.
+\bibitem{LAGK} M.~Lewis, B.~Alidaee, F.~Glover and G.~Kochenberger, A note on xQx as a modelling and solution framework for the linear ordering problem, \emph{Int. J. Oper. Res.} 5 (2009), 152--162.
+\bibitem{PSS} M.~J.~Pelsmajer, M.~Schaefer and D.~\v{S}tefankovi\v{c}, Crossing numbers of graphs with rotation systems, \emph{Algorithmica} 60 (2011), 679--702.
+\bibitem{PQ} J.-C.~Picard and M.~Queyranne, On the one-dimensional space allocation problem, \emph{Oper. Res.} 29 (1981), 371--391.
+\bibitem{QS} M.~Queyranne and A.~S.~Schulz, Polyhedral approaches to machine scheduling, Preprint 408/1994, Technical University of Berlin, 1994, revised 1996.
+\bibitem{SWH} B.~R.~Sarker, W.~E.~Wilhelm and G.~L.~Hogg, Measures of backtracking and bi-directional flow in one dimensional machine location problems, \emph{Prod. Plan. Control} 5 (1994), 282--291.
+\bibitem{Sch} J.~Schwiddessen, A semidefinite approach for the single row facility layout problem, \emph{Operations Research Proceedings 2021}, Springer, 2022, 45--51.
+\bibitem{Sim} D.~M.~Simmons, One-dimensional space allocation: an ordering algorithm, \emph{Oper. Res.} 17 (1969), 812--826.
+\bibitem{ZW} A.~van Zuylen and D.~P.~Williamson, Deterministic pivoting algorithms for constrained ranking and clustering problems, \emph{Math. Oper. Res.} 34 (2009), 594--620.
+\end{thebibliography}
+\end{document}

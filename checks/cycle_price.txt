@@ -1,0 +1,6 @@
+n=4 symmetric=0: 25600 tournaments, violations 0, equality 565
+n=4 symmetric=1: 25600 tournaments, violations 0, equality 1718
+n=5 symmetric=0: 61440 tournaments, violations 0, equality 127
+n=5 symmetric=1: 61440 tournaments, violations 0, equality 320
+n=6 symmetric=0: 196608 tournaments, violations 0, equality 7
+n=6 symmetric=1: 196608 tournaments, violations 0, equality 20

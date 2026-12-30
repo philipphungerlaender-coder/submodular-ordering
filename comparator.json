@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Submodular",
+  "theorem_names": [
+    "TournamentOrders.exists_distribution",
+    "TournamentOrders.exists_order_le",
+    "TournamentOrders.exists_best_order",
+    "TournamentOrders.exists_distribution_forced",
+    "TournamentOrders.exists_order_le_forced",
+    "TournamentOrders.exists_order_lt",
+    "TournamentOrders.transitive_of_optimal",
+    "TournamentOrders.layoutCost_eq",
+    "TournamentOrders.exists_layout_le",
+    "TournamentOrders.exists_best_layout",
+    "TournamentOrders.layout_sign",
+    "TournamentOrders.exists_layout_lt",
+    "TournamentOrders.transitive_of_optimal_layout",
+    "TournamentOrders.layoutCost_one",
+    "TournamentOrders.directedLayoutCost_eq",
+    "TournamentOrders.directedLayoutCost_of_symm",
+    "TournamentOrders.exists_layout_distribution",
+    "TournamentOrders.exists_directed_layout_le",
+    "TournamentOrders.exists_best_directed_layout",
+    "TournamentOrders.transitive_of_optimal_directed_layout",
+    "TournamentOrders.exists_best_directed_layout_cycles",
+    "TournamentOrders.exists_best_layout_cycles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

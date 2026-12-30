@@ -1,0 +1,8 @@
+n=5 mode 0: 3000 instances, a tournament is better than every order: 0
+n=6 mode 0: 1500 instances, a tournament is better than every order: 0
+n=7 mode 0: 60 instances, a tournament is better than every order: 0
+n=5 mode 1: 3000 instances, a tournament is better than every order: 0
+n=6 mode 1: 1500 instances, a tournament is better than every order: 0
+n=7 mode 1: 60 instances, a tournament is better than every order: 0
+n=5 mode 2: 1000 instances, a tournament is better than every order: 347
+n=5 mode 3: 1000 instances, a tournament is better than every order: 266

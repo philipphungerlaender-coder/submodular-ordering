@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite the paper."
+type: software
+title: "Ordering problems with submodular costs need no transitivity constraints: formal proof in Lean 4"
+authors:
+  - family-names: Hungerländer
+    given-names: Philipp
+    orcid: "https://orcid.org/0000-0002-9596-1298"
+    affiliation: "University of Klagenfurt; Anexia Holding GmbH"
+doi: "10.5281/zenodo.25809037"
+repository-code: "https://github.com/philipphungerlaender-coder/submodular-ordering"
+date-released: 2026-12-30
+version: "1"
+license: Apache-2.0
+keywords:
+  - ordering problem
+  - single-row facility layout
+  - minimum linear arrangement
+  - submodular function
+  - tournament
+  - max-cut
+  - Lean 4
+  - formal proof
+preferred-citation:
+  type: article
+  title: "Ordering problems with submodular costs need no transitivity constraints"
+  authors:
+    - family-names: Hungerländer
+      given-names: Philipp
+      orcid: "https://orcid.org/0000-0002-9596-1298"
+      affiliation: "University of Klagenfurt; Anexia Holding GmbH"
+  journal: "Zenodo"
+  year: 2026
+  doi: "10.5281/zenodo.25809037"

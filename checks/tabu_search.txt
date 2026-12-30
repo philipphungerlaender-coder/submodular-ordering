@@ -1,0 +1,11 @@
+n=25 instance 0: optimum 55847.5, tabu search 55847.5 = after 0.085 s, 121767 changes, 3 starts, result transitive
+n=25 instance 1: optimum 35692.5, tabu search 35692.5 = after 2.921 s, 5136627 changes, 79 starts, result transitive
+n=25 instance 2: optimum 47234.5, tabu search 47234.5 = after 9.325 s, 16153883 changes, 236 starts, result transitive
+n=25 instance 3: optimum 37693.5, tabu search 37693.5 = after 0.162 s, 258645 changes, 5 starts, result transitive
+n=25 instance 4: optimum 51483.0, tabu search 51483.0 = after 0.237 s, 381697 changes, 7 starts, result transitive
+n=25 instance 5: optimum 44341.5, tabu search 44341.5 = after 2.221 s, 3835172 changes, 54 starts, result transitive
+n=25 instance 6: optimum 43833.5, tabu search 43833.5 = after 0.052 s, 61867 changes, 2 starts, result transitive
+n=25 instance 7: optimum 34585.5, tabu search 34585.5 = after 1.105 s, 1864538 changes, 29 starts, result transitive
+n=25 instance 8: optimum 43267.0, tabu search 43267.0 = after 8.600 s, 14760512 changes, 217 starts, result transitive
+n=25 instance 9: optimum 55381.0, tabu search 55381.0 = after 1.718 s, 2904543 changes, 40 starts, result transitive
+n=25 (300 variables): 10 of 10 optimal, 2.643 s on average, at most 9.325 s, 0 results with a 3-cycle

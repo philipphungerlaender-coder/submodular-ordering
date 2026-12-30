@@ -1,0 +1,8 @@
+n=5 pairs=10: gap of the max-cut SDP 2.21 %, with the 3-cycle equations 0.278 %; hyperplane rounding: 0 % not transitive, cost/optimum before Quicksort 1.0554, after 1.0554, best of 100 1.00026; 0 s
+n=6 pairs=15: gap of the max-cut SDP 5.87 %, with the 3-cycle equations 0.698 %; hyperplane rounding: 0 % not transitive, cost/optimum before Quicksort 1.0776, after 1.0774, best of 100 1.00153; 0 s
+n=7 pairs=21: gap of the max-cut SDP 8.23 %, with the 3-cycle equations 0.952 %; hyperplane rounding: 1 % not transitive, cost/optimum before Quicksort 1.0992, after 1.0989, best of 100 1.00083; 1 s
+n=8 pairs=28: gap of the max-cut SDP 9.88 %, with the 3-cycle equations 0.765 %; hyperplane rounding: 2 % not transitive, cost/optimum before Quicksort 1.1020, after 1.1017, best of 100 1.00257; 2 s
+n=9 pairs=36: gap of the max-cut SDP 11.61 %, with the 3-cycle equations 1.052 %; hyperplane rounding: 1 % not transitive, cost/optimum before Quicksort 1.0999, after 1.0996, best of 100 1.00349; 5 s
+n=10 pairs=45: gap of the max-cut SDP 11.79 %, with the 3-cycle equations 0.775 %; hyperplane rounding: 2 % not transitive, cost/optimum before Quicksort 1.1169, after 1.1168, best of 100 1.00522; 14 s
+n=12 pairs=66: gap of the max-cut SDP 13.66 %, with the 3-cycle equations 0.882 %; hyperplane rounding: 4 % not transitive, cost/optimum before Quicksort 1.1176, after 1.1173, best of 100 1.01239; 39 s
+n=15 pairs=105: gap of the max-cut SDP 15.29 %, with the 3-cycle equations 0.687 %; hyperplane rounding: 5 % not transitive, cost/optimum before Quicksort 1.1108, after 1.1106, best of 100 1.01625; 355 s
