@@ -1,0 +1,9 @@
+n = 4, concave and nondecreasing    2000 instances,    0 exceptions
+n = 4, nondecreasing (steps)        2000 instances,   25 exceptions
+n = 4, concave                      2000 instances,  833 exceptions
+n = 5, concave and nondecreasing    2000 instances,    0 exceptions
+n = 5, nondecreasing (steps)        2000 instances,   50 exceptions
+n = 5, concave                      2000 instances, 1207 exceptions
+n = 6, concave and nondecreasing     300 instances,    0 exceptions
+n = 6, nondecreasing (steps)         300 instances,    7 exceptions
+n = 6, concave                       300 instances,  213 exceptions

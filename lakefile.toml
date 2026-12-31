@@ -1,5 +1,5 @@
 name = "Submodular"
-version = "1.0.0"
+version = "2.0.0"
 defaultTargets = ["Submodular"]
 
 [leanOptions]

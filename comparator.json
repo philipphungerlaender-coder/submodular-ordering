@@ -23,7 +23,10 @@
     "TournamentOrders.exists_best_directed_layout",
     "TournamentOrders.transitive_of_optimal_directed_layout",
     "TournamentOrders.exists_best_directed_layout_cycles",
-    "TournamentOrders.exists_best_layout_cycles"
+    "TournamentOrders.exists_best_layout_cycles",
+    "TournamentOrders.exists_distribution_elements",
+    "TournamentOrders.exists_best_order_concave",
+    "TournamentOrders.exists_best_order_concave_costs"
   ],
   "permitted_axioms": [
     "propext",

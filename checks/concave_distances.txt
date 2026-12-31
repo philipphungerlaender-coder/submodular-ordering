@@ -1,0 +1,2 @@
+n = 4: 400 instances, 64 tournaments each, 0 exceptions
+n = 5: 60 instances, 1024 tournaments each, 0 exceptions

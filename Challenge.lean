@@ -2,6 +2,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Perm
+import Mathlib.Analysis.Convex.Function
 
 /-!
 # Tournaments and orders with submodular costs: definitions and statements
@@ -264,5 +265,39 @@ theorem exists_best_layout_cycles (hc : ∀ i j, 0 ≤ c i j) (hs : ∀ i j, c i
   sorry
 
 end Directed
+
+/-! ### Concave functions of submodular costs -/
+
+/-- **One distribution for all elements.** For every submodular function `f` and every tournament `T` there is a probability
+distribution on the orders such that for **every** element `v` the expected values of `f (N⁺(v))` and of `f (N⁺[v])` are at most
+the values for `T`. (In `exists_distribution` the distribution depends on the weights, but not on `f`; here it depends on `f`.) -/
+theorem exists_distribution_elements {T : Fin n → Fin n → Prop} (hT : IsTournament T) {f : Finset (Fin n) → ℝ}
+    (hf : Submodular f) : ∃ μ : Equiv.Perm (Fin n) → ℝ, (∀ σ, 0 ≤ μ σ) ∧ ∑ σ, μ σ = 1 ∧
+      ∀ v, ∑ σ, μ σ * f (out (order σ) v) ≤ f (out T v) ∧ ∑ σ, μ σ * f (outClosed (order σ) v) ≤ f (outClosed T v) := by
+  sorry
+
+/-- **Concave functions of submodular costs.** Let `f` be submodular with values in the interval `I`, and let `Ψ` be a function
+of the `2n` numbers `f (N⁺(v))` and `f (N⁺[v])` that is concave and nondecreasing in each of them, for all values in `I`. Then the
+minimum over all tournaments is attained by an order. -/
+theorem exists_best_order_concave {f : Finset (Fin n) → ℝ} (hf : Submodular f) {I : Set ℝ} (hI : ∀ A, f A ∈ I)
+    {Ψ : (Fin n → ℝ) × (Fin n → ℝ) → ℝ} (hΨ : ConcaveOn ℝ {x | ∀ v, x.1 v ∈ I ∧ x.2 v ∈ I} Ψ)
+    (hm : MonotoneOn Ψ {x | ∀ v, x.1 v ∈ I ∧ x.2 v ∈ I}) :
+    ∃ σ : Equiv.Perm (Fin n), ∀ T : Fin n → Fin n → Prop, IsTournament T →
+      Ψ (fun v => f (out (order σ) v), fun v => f (outClosed (order σ) v)) ≤
+        Ψ (fun v => f (out T v), fun v => f (outClosed T v)) := by
+  sorry
+
+/-- **Concave functions of several costs with the same weights.** For fixed weights, the distribution in `exists_distribution` does
+not depend on the submodular function. So let `Ψ` be a function of `k` costs with the same weights that is concave and
+nondecreasing in each of them, for all values in the interval `I`. Then the minimum over all tournaments is attained by an
+order. -/
+theorem exists_best_order_concave_costs {k : ℕ} {w : Fin n → ℝ} (hw : ∀ v, 0 ≤ w v) {f g : Fin k → Finset (Fin n) → ℝ}
+    (hf : ∀ i, Submodular (f i)) (hg : ∀ i, Submodular (g i)) {I : Set ℝ}
+    (hI : ∀ T : Fin n → Fin n → Prop, IsTournament T → ∀ i, ∑ v, w v * (f i (out T v) + g i (outClosed T v)) ∈ I)
+    {Ψ : (Fin k → ℝ) → ℝ} (hΨ : ConcaveOn ℝ {x | ∀ i, x i ∈ I} Ψ) (hm : MonotoneOn Ψ {x | ∀ i, x i ∈ I}) :
+    ∃ σ : Equiv.Perm (Fin n), ∀ T : Fin n → Fin n → Prop, IsTournament T →
+      Ψ (fun i => ∑ v, w v * (f i (out (order σ) v) + g i (outClosed (order σ) v))) ≤
+        Ψ (fun i => ∑ v, w v * (f i (out T v) + g i (outClosed T v))) := by
+  sorry
 
 end TournamentOrders
